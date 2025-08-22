@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+
+:root {
+    --header-h: 56px;
+    --nav-h: 56px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body,
+html,
+#root {
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+.app-shell {
+    min-height: 100%;
+    display: grid;
+    grid-template-rows: var(--header-h) 1fr var(--nav-h);
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+
+.app-main {
+    overflow: auto;
+    padding: 16px;
+}
+
+.app-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-top: 1px solid #eee;
+    background: #fff;
+}
+
+.app-nav a {
+    text-decoration: none;
+    color: #444;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.app-nav a.active {
+    background: #f0f0f0;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.btn {
+    border: 1px solid #ddd;
+    background: #fafafa;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
