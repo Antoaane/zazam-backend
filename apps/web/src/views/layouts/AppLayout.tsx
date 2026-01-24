@@ -27,8 +27,10 @@ export default function AppLayout() {
 				<NavLink to="/" end>Accueil</NavLink>
 				<NavLink to="/playlists">Playlists</NavLink>
 				<NavLink to="/player">Player</NavLink>
+				<NavLink to="/liked-splitter">Liked Splitter</NavLink> {/* ⬅️ */}
 				<NavLink to="/account">Compte</NavLink>
 			</nav>
+
 		</div>
 	);
 }

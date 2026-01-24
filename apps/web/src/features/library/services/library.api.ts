@@ -1,5 +1,6 @@
 // src/features/library/services/library.api.ts
 import { spotifyFetch } from '@/lib/spotify/spotifyClient';
+import type { Page } from '@/lib/spotify/types';
 
 export type Playlist = {
     id: string;
@@ -23,9 +24,9 @@ function mapPlaylist(p: any): Playlist {
 
 export async function getMePlaylistsAll() {
     const items: Playlist[] = [];
-    let url = 'https://api.spotify.com/v1/me/playlists?limit=50';
+    let url: string | null = 'https://api.spotify.com/v1/me/playlists?limit=50';
     while (url) {
-        const page = await spotifyFetch<any>(url);
+        const page: Page<any> = await spotifyFetch<Page<any>>(url);
         items.push(...page.items.map(mapPlaylist));
         url = page.next;
     }

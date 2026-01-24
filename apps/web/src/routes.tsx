@@ -14,6 +14,8 @@ function requireAuth(element: JSX.Element) {
   return getStoredTokens() ? element : <Navigate to="/account" replace />;
 }
 
+const LikedSplitterPage = lazy(() => import('@/views/pages/LikedSplitterPage'));
+
 export const routerConfig = createBrowserRouter([
   {
     path: '/',
@@ -23,6 +25,7 @@ export const routerConfig = createBrowserRouter([
       { path: 'playlists', element: requireAuth(<PlaylistsPage />) },
       { path: 'player', element: requireAuth(<PlayerPage />) },
       { path: 'account', element: <AccountPage /> },
+      { path: 'liked-splitter', element: requireAuth(<LikedSplitterPage />) }, // ⬅️
       { path: 'callback', element: <CallbackPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],

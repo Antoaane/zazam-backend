@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { env, allowedOrigins } from './utils/env.js';
+import { registerNotFound } from './http/not-found.js';
 import { registerHealthRoutes } from './http/routes.health.js';
 import { createHttpAndIo } from './realtime/io.js';
 import { log } from './utils/logger.js';
@@ -13,6 +14,7 @@ await app.register(cors, {
 });
 
 await registerHealthRoutes(app);
+await registerNotFound(app); 
 
 const { httpServer } = createHttpAndIo(app);
 

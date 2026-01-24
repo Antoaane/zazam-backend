@@ -7,6 +7,10 @@ const SCOPES = [
   'user-read-private',
   'user-modify-playback-state',
   'user-read-playback-state',
+  'user-library-read',
+  'playlist-read-private',
+  'playlist-modify-private',
+  'playlist-modify-public'
 ].join(' ');
 
 function base64UrlEncode(buffer: ArrayBuffer) {
